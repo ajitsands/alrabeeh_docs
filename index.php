@@ -1768,7 +1768,7 @@ if (!empty($canonical_doc_id) && isset($routes[$canonical_doc_id])) {
             <a href="index.php?download=' . urlencode($canonical_doc_id) . '" class="btn-pdf-dl">
               <i class="fa-solid fa-file-pdf"></i> Download PDF
             </a>' .
-            ($canonical_doc_id === 'SL-ARDC-SLA-2026-V1' ? ' <a href="Al_Rabeeh_EMRS_and_Additional_Modules_SLA.docx" download class="btn-pdf-dl" style="background:#0284c7;"><i class="fa-solid fa-file-word"></i> Word (.docx)</a>' : '') . '
+            ($canonical_doc_id === 'SL-ARDC-SLA-2026-V1' ? ' <a href="Al_Rabeeh_EMRS_and_Additional_Modules_SLA.docx" download class="btn-pdf-dl" style="background:#0284c7;"><i class="fa-solid fa-file-word"></i> Word (.docx)</a>' : '') .
             ($is_super_admin ? ' <a href="index.php?view=admin" style="background:#0284c7;"><i class="fa-solid fa-chart-line"></i> Analytics</a>' : '') . '
             <a href="index.php?logout=1" style="background:#dc2626;"><i class="fa-solid fa-right-from-bracket"></i> Exit</a>
           </div>
