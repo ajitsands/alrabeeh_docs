@@ -41,6 +41,7 @@ $routes = array(
         'title'    => '★ MASTER SERVICE LEVEL AGREEMENT (SLA): EMRS & Additional Enterprise Modules',
         'html'     => 'Al_Rabeeh_EMRS_and_Additional_Modules_SLA.html',
         'pdf'      => 'Al_Rabeeh_EMRS_and_Additional_Modules_SLA.pdf',
+        'docx'     => 'Al_Rabeeh_EMRS_and_Additional_Modules_SLA.docx',
         'status'   => 'Active Master Contract & SLA',
         'timeline' => '28 Dedicated Engineering Weeks (7.0 Mo)',
         'scope'    => '14 Modules + Derma (Booking/Follow-ups) + Inventory Option (BD 600-1,000) • Unlimited Users & Branches (Bahrain)',
@@ -1767,6 +1768,7 @@ if (!empty($canonical_doc_id) && isset($routes[$canonical_doc_id])) {
             <a href="index.php?download=' . urlencode($canonical_doc_id) . '" class="btn-pdf-dl">
               <i class="fa-solid fa-file-pdf"></i> Download PDF
             </a>' .
+            ($canonical_doc_id === 'SL-ARDC-SLA-2026-V1' ? ' <a href="Al_Rabeeh_EMRS_and_Additional_Modules_SLA.docx" download class="btn-pdf-dl" style="background:#0284c7;"><i class="fa-solid fa-file-word"></i> Word (.docx)</a>' : '') . '
             ($is_super_admin ? ' <a href="index.php?view=admin" style="background:#0284c7;"><i class="fa-solid fa-chart-line"></i> Analytics</a>' : '') . '
             <a href="index.php?logout=1" style="background:#dc2626;"><i class="fa-solid fa-right-from-bracket"></i> Exit</a>
           </div>
@@ -2124,7 +2126,7 @@ if ($pdo) {
     
     .doc-card-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
       gap: 10px;
       padding: 16px 22px;
       background: #f8fafc;
@@ -2219,6 +2221,9 @@ if ($pdo) {
         <a href="index.php?download=SL-ARDC-SLA-2026-V1" class="btn-featured btn-featured-ghost">
           <i class="fa-solid fa-file-pdf"></i> Download SLA PDF
         </a>
+        <a href="Al_Rabeeh_EMRS_and_Additional_Modules_SLA.docx" download class="btn-featured btn-featured-ghost" style="background:#0284c7; border-color:#0284c7; color:#ffffff;">
+          <i class="fa-solid fa-file-word"></i> Download SLA Word (.docx)
+        </a>
       </div>
     </div>
 
@@ -2263,6 +2268,11 @@ if ($pdo) {
             <a href="index.php?download=<?php echo urlencode($id); ?>" class="btn-doc btn-download">
               <i class="fa-solid fa-file-pdf"></i> Download PDF
             </a>
+            <?php if (isset($doc['docx'])): ?>
+            <a href="<?php echo htmlspecialchars($doc['docx']); ?>" download class="btn-doc" style="background:#0284c7; color:#fff; border:1.5px solid #0284c7; text-align:center;">
+              <i class="fa-solid fa-file-word"></i> Word (.docx)
+            </a>
+            <?php endif; ?>
           </div>
         </div>
       <?php endforeach; ?>
